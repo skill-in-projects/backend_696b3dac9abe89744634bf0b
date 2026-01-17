@@ -42,18 +42,17 @@ public class TestController {
     @GetMapping(value = {"", "/"})
     @Transactional
     public ResponseEntity<List<TestProjects>> getAll() {
-        try {
+        
             // Set search_path to public schema (required because isolated role has restricted search_path)
             setSearchPath();
             
             Query query = entityManager.createNativeQuery("SELECT \"Id\", \"Name\" FROM \"TestProjects\" ORDER BY \"Id\"", TestProjects.class);
             @SuppressWarnings("unchecked")
             List<TestProjects> projects = query.getResultList();
+        int i=0;
+        int j = 4/i;
             return ResponseEntity.ok(projects);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
+        
     }
 
     @GetMapping("/{id}")
